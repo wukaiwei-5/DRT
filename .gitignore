@@ -5,3 +5,8 @@ __pycache__
 result
 demo
 *.ipynb
+# 排除大文件和虚拟环境  
+MeshLabServer2020.04-linux.AppImage  
+data/  
+drt-env/  
+__pycache__/  # 如果你还没排除编译缓存  

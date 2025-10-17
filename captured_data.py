@@ -61,7 +61,7 @@ class Data:
     def ray_view_generator(self):
 
 
-        index = list(np.arange(0, 72, 72//self.num_view))
+        index = list(np.arange(0, 36, 36//self.num_view))
 
         # mouse debug
         if self.name == 'mouse':
@@ -72,14 +72,14 @@ class Data:
 
         while True:
             np.random.shuffle(index)
-            for i in index: yield i % 72
+            for i in index: yield i % 36
 
     def silh_view_generator(self):
-        index = list(np.arange(72))
+        index = list(np.arange(36))
         print('num_view silh', len(index))
         while True:
             np.random.shuffle(index)
-            for i in index: yield i % 72
+            for i in index: yield i % 36
 
 
 class Data_Pointgray(Data):
@@ -95,7 +95,7 @@ class Data_Pointgray(Data):
 
         self.Views = []
         print('loading data..............')
-        for i in trange(72):
+        for i in trange(36):
             R = h5data['cam_proj'][i]
             K = h5data['cam_k'][:]
             R_inverse = np.linalg.inv(R)
@@ -137,7 +137,7 @@ class Data_Redmi(Data):
         self.Views = []
 
         print('loading data..............')
-        for i in trange(72):
+        for i in trange(36):
             R = h5data['cam_proj'][i]
             K = h5data['cam_k'][:]
             R_inverse = np.linalg.inv(R)
@@ -153,8 +153,10 @@ class Data_Redmi(Data):
             target          = torch.tensor(target       , dtype = Float).pin_memory()
             valid           = torch.tensor(valid        , dtype = bool ).pin_memory()
             mask            = torch.tensor(mask         , dtype = Float).pin_memory()
-            ray_origin      = torch.tensor(ray_origin   , dtype = Float).pin_memory()
-            ray_dir         = torch.tensor(ray_dir      , dtype = Float).pin_memory()
+           # 修改后
+            ray_origin = torch.tensor(ray_origin, dtype=Float)
+            # 修改后
+            ray_dir = torch.tensor(ray_dir, dtype=Float)
             R_inverse       = torch.tensor(R_inverse    , dtype = Float).pin_memory()
             K_inverse       = torch.tensor(K_inverse    , dtype = Float).pin_memory()
             R               = torch.tensor(R            , dtype = Float).pin_memory()

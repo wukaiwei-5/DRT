@@ -1,10 +1,10 @@
 
 # ABSOLUTE path to your optix libary
-optix_include = "/root/workspace/docker/build/DR/NVIDIA-OptiX-SDK-6.5.0-linux64/include"
-optix_ld = "/root/workspace/docker/build/DR/NVIDIA-OptiX-SDK-6.5.0-linux64/lib64"
+optix_include = "/home/wkw/NVIDIA-OptiX-SDK-6.5.0-linux64/include"
+optix_ld = "/home/wkw/NVIDIA-OptiX-SDK-6.5.0-linux64/lib64"
 
 # cmd to call meshlabserver
-meshlabserver_cmd = "DR/MeshLabServer2020.04-linux.AppImage"
+meshlabserver_cmd = "./MeshLabServer2020.04-linux.AppImage"
 # if you are using a headless server, you may need to prepend `DISPLAY=:0`
 # meshlabserver_cmd = "DISPLAY=:0 " + meshlabserver_cmd
 
@@ -18,7 +18,7 @@ result_path = "./result/"
 HyperParams = {
     # available model:
     # hand, mouse, monkey, horse, dog, rabbit, tiger, pig
-    'name' :  'pig',
+    'name' :  'tiger',
     'IOR' : 1.4723,
     'Pass' : 20, # num of optimization stages
     'Iters' : 200, # in each stage
@@ -36,5 +36,5 @@ HyperParams = {
     "start_len": 10, # remesh target length
     "end_len": 1, # remesh target length
     # "end_len": 0.5, 
-    'num_view': 72, # used for refraction loss
+    'num_view': 36, # used for refraction loss
                 }

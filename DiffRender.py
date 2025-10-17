@@ -271,13 +271,21 @@ class Ray:
         self.origin = origin
         self.direction = direction
         if ray_ind is None:
-            self.ray_ind = torch.nonzero(torch.ones(len(origin))).squeeze()
+             ones = torch.ones(len(origin), device=origin.device)  
+             self.ray_ind = torch.nonzero(ones).squeeze()
         else:
-            self.ray_ind = ray_ind
+             self.ray_ind = ray_ind.to(origin.device)  # 额外保险：强制同步设备
+       
         assert(len(self.direction)==len(self.ray_ind))
 
     def select(self, mask):
-        return Ray(self.origin[mask],self.direction[mask],self.ray_ind[mask])
+        # 关键：将 mask 移动到 self.origin 所在的设备（统一设备）
+        mask = mask.to(self.origin.device)  
+        return Ray(
+            self.origin[mask],
+            self.direction[mask],
+            self.ray_ind[mask]
+        )
 
     def __len__(self):
         return len(self.ray_ind)
